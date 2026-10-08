@@ -1,7 +1,7 @@
 /* GlassTube service worker — network first, so updates you push to GitHub show up straight away;
    falls back to the cached app shell when offline. Bump VERSION if you ever need to flush it. */
-var VERSION = "glasstube-v1";
-var SHELL = ["./", "index.html", "styles.css", "app.js", "config.js", "manifest.webmanifest", "icons/icon-192.png"];
+var VERSION = "glasstube-v2";
+var SHELL = ["./", "index.html", "styles.css", "app.js", "config.js", "manifest.webmanifest", "icons/icon-96.png", "icons/icon-192.png", "favicon.ico"];
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(VERSION).then(function (c) { return c.addAll(SHELL); }).then(function () { return self.skipWaiting(); }));
 });
